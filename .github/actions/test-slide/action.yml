@@ -11,7 +11,7 @@ outputs:
 runs:
   using: composite
   steps:
-    - uses: actions/cache@v6
+    - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: ~/.cache/patchology-test-slide
         key: test-slide-ed92d5a9f2e86df67640d6f92ce3e231419ce127131697fbbce42ad5e002c8a7

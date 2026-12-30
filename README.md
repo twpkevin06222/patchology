@@ -30,6 +30,7 @@ effect without reinstalling:
 git clone https://github.com/twpkevin06222/patchology.git
 cd patchology
 pip install -e .
+pip install pre-commit && pre-commit install  # block commits that contain secrets
 ```
 
 ### Patched OpenSlide (optional)

@@ -139,7 +139,6 @@ class TileGenerator:
         num_tiles = len(self)  # computes result: tissue detection and tile selection
         elapsed = time.perf_counter() - start
         width, height = self.dimensions
-        tissue_mm2 = self.tissue_mask.area_fraction() * width * height * self.mpp**2 / 1e6
         logger.info(
             "slide name: {} | slide dimensions: ({}, {}) | slide MPP: {:.4f} | "
             "scanner: {} | level count: {}\n"
@@ -152,7 +151,7 @@ class TileGenerator:
             self.properties.get(PROPERTY_NAME_VENDOR, "unknown"),
             self.level_count,
             num_tiles,
-            tissue_mm2,
+            self.tissue_area(),
             elapsed,
         )
 
@@ -294,6 +293,11 @@ class TileGenerator:
         """Tissue after artifact removal."""
         return self._overview("tissue_mask")
 
+    def tissue_area(self) -> float:
+        """Area of :attr:`tissue_mask` in mm^2: without artifacts, and inside the ROI if one is set."""
+        width, height = self.dimensions
+        return self.tissue_mask.area_fraction() * width * height * self.mpp**2 / 1e6
+
     @property
     def artifact_mask(self) -> SlideMask | None:
         return self._overview("artifact_mask")
@@ -309,8 +313,9 @@ class TileGenerator:
         Only tile selection needs them, so a dataset holding many slides can drop
         them once tiling is done. Tiles and masks read the same afterwards, and
         ``overlay(slide=...)`` still draws tiles and ground truth on a fresh
-        thumbnail. ``thumbnail``, ``tissue_mask``, ``artifact_mask``, ``save()``
-        and tissue or artifact overlays raise ``RuntimeError``.
+        thumbnail. ``thumbnail``, ``tissue_mask``, ``tissue_area()``,
+        ``artifact_mask``, ``save()`` and tissue or artifact overlays raise
+        ``RuntimeError``.
         """
         self.result = dataclasses.replace(
             self.result, thumbnail=None, tissue_mask=None, artifact_mask=None

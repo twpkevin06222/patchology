@@ -5,6 +5,11 @@ All notable changes to patchology are listed here. Versions follow
 (0.2.0) may contain breaking changes and a patch release (0.1.1) contains
 fixes only.
 
+## Unreleased
+
+- Added: `TileGenerator.tissue_area()` returns the tissue area in mm², the value
+  the tiling log line already showed.
+
 ## 0.1.1
 
 ### Dependencies

@@ -301,6 +301,7 @@ def test_release_overviews_keeps_tiles_and_ground_truth_overlay(slide: ArrayRead
     for fails in (
         lambda: gen.thumbnail,
         lambda: gen.tissue_mask,
+        lambda: gen.tissue_area(),
         lambda: gen.artifact_mask,
         lambda: gen.overlay(),
         lambda: gen.overlay(slide=slide, tissue=True),

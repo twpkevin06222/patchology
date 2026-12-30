@@ -56,3 +56,13 @@ def test_borrowed_reader_is_not_closed(slide: ArrayReader, monkeypatch):
 def test_missing_path_raises(tmp_path):
     with pytest.raises(FileNotFoundError):
         TileGenerator(tmp_path / "missing.svs")
+
+
+def test_tissue_area_is_in_mm2_and_uses_the_tiling_mpp():
+    slide = ArrayReader(np.full((1000, 2000, 3), 255, np.uint8), mpp=0.5)  # 1 x 0.5 mm
+    mask = np.zeros((10, 20), bool)
+    mask[:, :5] = True  # a quarter of the slide
+    assert TileGenerator(slide, tissue_mask=mask).tissue_area() == pytest.approx(0.125)
+    override = TilingConfig(slide_mpp=1.0)  # twice the side length, four times the area
+    gen = TileGenerator(slide, tissue_mask=mask, tiling=override)
+    assert gen.tissue_area() == pytest.approx(0.5)

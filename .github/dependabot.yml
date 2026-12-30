@@ -3,6 +3,7 @@ updates:
   # GitHub Actions used by the workflows and the test-slide action.
   - package-ecosystem: github-actions
     directories: ["/", "/.github/actions/*"]
+    target-branch: dev
     schedule:
       interval: weekly
     groups:
@@ -13,6 +14,7 @@ updates:
   # whatever their resolver picks within the ranges in pyproject.toml.
   - package-ecosystem: uv
     directory: /
+    target-branch: dev
     schedule:
       interval: weekly
     groups:

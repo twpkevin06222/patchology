@@ -221,11 +221,15 @@ see [Patched OpenSlide](#patched-openslide-optional)) and FastSlide 0.8.1
 (`fastslide.get_supported_extensions()`). Only Aperio `.svs` has been
 tested with patchology.
 
+Formats marked `openslide>=4.0.1` need that version of OpenSlide. patchology also
+accepts 4.0.0, so an older environment may need
+`pip install "openslide-bin>=4.0.1"`; the patched build already includes them.
+
 | Format | Extension | OpenSlide | FastSlide |
 |---|---|:---:|:---:|
 | Aperio | `.svs`, `.tif` | ✅ | ✅ |
-| ARGOS | `.avs` | ✅ | ❌ |
-| Huron | `.tif` | ✅ | ? ² |
+| ARGOS | `.avs` | ✅ (openslide>=4.0.1) | ❌ |
+| Huron | `.tif` | ✅ (openslide>=4.0.1) | ? ² |
 | Hamamatsu NDPI | `.ndpi` | ✅ | ✅ |
 | Hamamatsu VMS / VMU | `.vms`, `.vmu` | ✅ | ❌ |
 | 3DHISTECH MIRAX | `.mrxs` | ✅ | ✅ |
@@ -237,7 +241,7 @@ tested with patchology.
 | Leica | `.scn` | ✅ | ❌ |
 | Sakura | `.svslide` | ✅ | ❌ |
 | Trestle | `.tif` | ✅ | ? ² |
-| Zeiss | `.czi` | ✅ ³ | ✅ |
+| Zeiss | `.czi` | ✅ (openslide>=4.0.1) ³ | ✅ |
 | Olympus / Evident | `.vsi`, `.ets` | ❌ | ✅ |
 | Akoya / PerkinElmer | `.qptiff` | ❌ | ✅ |
 | OME-TIFF | `.ome.tif`, `.ome.tiff` | ❌ | ✅ |

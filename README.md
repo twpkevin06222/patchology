@@ -36,17 +36,13 @@ pip install pre-commit && pre-commit install  # block commits that contain secre
 ### Patched OpenSlide (optional)
 
 The standard `openslide-bin` from PyPI works for most formats. For PreciPoint
-VMIC (`.vmic`) support and fixes for Ventana BIF and DICOM, build the patched
-OpenSlide from the `dev` branch of
-[twpkevin06222/openslide](https://github.com/twpkevin06222/openslide) and install
-its wheel over the standard one (Linux; needs the build dependencies listed in
-that repo):
+VMIC (`.vmic`) support and fixes for Ventana BIF, install the wheel of the patched
+OpenSlide from [twpkevin06222/openslide](https://github.com/twpkevin06222/openslide)
+over the standard one (Linux x86_64 with glibc 2.38 or newer, such as Ubuntu 24.04
+or Debian 13):
 
 ```bash
-git clone -b dev https://github.com/twpkevin06222/openslide
-cd openslide/packaging
-./build-wheel.sh
-pip install --force-reinstall wheelhouse/openslide_bin-*.whl
+pip install --force-reinstall https://github.com/twpkevin06222/openslide/releases/download/v4.0.1-vmic.2/openslide_bin-4.0.1+vmic.2-py3-none-manylinux_2_38_x86_64.whl
 ```
 
 ## Quick start
@@ -220,7 +216,7 @@ Extra helpers: `mpp`, `bounds`, `read_region_rgb`, `read_region_scaled`
 
 ### Supported formats
 
-As reported by the patched `openslide-bin` 4.0.0+vmic.1 (its built-in drivers;
+As reported by the patched `openslide-bin` 4.0.1+vmic.2 (its built-in drivers;
 see [Patched OpenSlide](#patched-openslide-optional)) and FastSlide 0.8.1
 (`fastslide.get_supported_extensions()`). Only Aperio `.svs` has been
 tested with patchology.
@@ -228,6 +224,8 @@ tested with patchology.
 | Format | Extension | OpenSlide | FastSlide |
 |---|---|:---:|:---:|
 | Aperio | `.svs`, `.tif` | ✅ | ✅ |
+| ARGOS | `.avs` | ✅ | ❌ |
+| Huron | `.tif` | ✅ | ? ² |
 | Hamamatsu NDPI | `.ndpi` | ✅ | ✅ |
 | Hamamatsu VMS / VMU | `.vms`, `.vmu` | ✅ | ❌ |
 | 3DHISTECH MIRAX | `.mrxs` | ✅ | ✅ |
@@ -239,7 +237,7 @@ tested with patchology.
 | Leica | `.scn` | ✅ | ❌ |
 | Sakura | `.svslide` | ✅ | ❌ |
 | Trestle | `.tif` | ✅ | ? ² |
-| Zeiss | `.czi` | ❌ | ✅ |
+| Zeiss | `.czi` | ✅ ³ | ✅ |
 | Olympus / Evident | `.vsi`, `.ets` | ❌ | ✅ |
 | Akoya / PerkinElmer | `.qptiff` | ❌ | ✅ |
 | OME-TIFF | `.ome.tif`, `.ome.tiff` | ❌ | ✅ |
@@ -249,6 +247,7 @@ tested with patchology.
 ¹ FastSlide lists `.dcm` among its extensions; DICOM support has not been
 verified here, so prefer OpenSlide for DICOM. ² FastSlide accepts `.tif` /
 `.tiff` files, but whether it understands these vendor layouts is not documented.
+³ Uncompressed or Zstandard-compressed only, not JPEG XR.
 
 ### Speed
 

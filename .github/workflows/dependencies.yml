@@ -46,7 +46,8 @@ jobs:
           uv venv -p 3.12 /tmp/env
           uv pip install --python /tmp/env pytest
           # Only patchology's own dependencies at their minimums, not pytest.
-          uv pip install --python /tmp/env --resolution lowest-direct .
+          # --no-sources: openslide-bin from PyPI, not the patched wheel.
+          uv pip install --python /tmp/env --resolution lowest-direct --no-sources .
           uv pip list --python /tmp/env
       - id: slide
         uses: ./.github/actions/test-slide

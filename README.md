@@ -36,13 +36,13 @@ pip install pre-commit && pre-commit install  # block commits that contain secre
 ### Patched OpenSlide (optional)
 
 The standard `openslide-bin` from PyPI works for most formats. For PreciPoint
-VMIC (`.vmic`) support and fixes for Ventana BIF, install the wheel of the patched
-OpenSlide from [twpkevin06222/openslide](https://github.com/twpkevin06222/openslide)
+VMIC (`.vmic`) and Motic (`.mds`, `.mdsx`) support and fixes for Ventana BIF,
+install the wheel of the patched OpenSlide from [twpkevin06222/openslide](https://github.com/twpkevin06222/openslide)
 over the standard one (Linux x86_64 with glibc 2.38 or newer, such as Ubuntu 24.04
 or Debian 13):
 
 ```bash
-pip install --force-reinstall https://github.com/twpkevin06222/openslide/releases/download/v4.0.1-vmic.2/openslide_bin-4.0.1+vmic.2-py3-none-manylinux_2_38_x86_64.whl
+pip install --force-reinstall https://github.com/twpkevin06222/openslide/releases/download/v4.0.1-vmic-mds-mdsx/openslide_bin-4.0.1+vmic.mds.mdsx-py3-none-manylinux_2_38_x86_64.whl
 ```
 
 ## Quick start
@@ -216,10 +216,11 @@ Extra helpers: `mpp`, `bounds`, `read_region_rgb`, `read_region_scaled`
 
 ### Supported formats
 
-As reported by the patched `openslide-bin` 4.0.1+vmic.2 (its built-in drivers;
-see [Patched OpenSlide](#patched-openslide-optional)) and FastSlide 0.8.1
-(`fastslide.get_supported_extensions()`). Only Aperio `.svs` has been
-tested with patchology.
+As reported by the patched `openslide-bin` 4.0.1+vmic.mds.mdsx (its built-in drivers;
+see [Patched OpenSlide](#patched-openslide-optional)) and FastSlide 0.8.7
+(`fastslide.get_supported_extensions()`). Aperio `.svs`, Ventana `.bif`, Philips
+`.isyntax`, PreciPoint `.vmic` and Motic `.mds` and `.mdsx` have been tested with
+patchology, most on a single slide; the other formats have not.
 
 Formats marked `openslide>=4.0.1` need that version of OpenSlide. patchology also
 accepts 4.0.0, so an older environment may need
@@ -238,6 +239,7 @@ accepts 4.0.0, so an older environment may need
 | Philips TIFF | `.tiff` | ✅ | ? ² |
 | Philips iSyntax | `.isyntax`, `.i2syntax` | ❌ | ✅ |
 | PreciPoint VMIC | `.vmic` | ✅ (patched build only) | ❌ |
+| Motic | `.mds`, `.mdsx` | ✅ (patched build only) | ❌ |
 | Leica | `.scn` | ✅ | ❌ |
 | Sakura | `.svslide` | ✅ | ❌ |
 | Trestle | `.tif` | ✅ | ? ² |

@@ -24,7 +24,7 @@ from patchology import ColorConfig, Stains, TilingConfig, TilingPipeline, open_s
 # No .dcm: a DICOM slide is many files, so pass those yourself.
 SLIDE_SUFFIXES = {
     ".svs", ".tif", ".tiff", ".ndpi", ".mrxs", ".scn", ".vms", ".vmu", ".svslide", ".bif",
-    ".isyntax", ".czi",
+    ".isyntax", ".czi", ".vmic", ".mds", ".mdsx",
 }  # fmt: skip
 
 

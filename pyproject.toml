@@ -1,6 +1,6 @@
 [project]
 name = "patchology"
-version = "0.2.0"
+version = "0.2.1"
 description = "Whole slide image tissue detection, artifact removal and tiling."
 readme = "README.md"
 license = "Apache-2.0"

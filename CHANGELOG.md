@@ -5,11 +5,11 @@ All notable changes to patchology are listed here. Versions follow
 (0.2.0) may contain breaking changes and a patch release (0.1.1) contains
 fixes only.
 
-## Unreleased
+## 0.2.1
 
 - Fixed: the FastSlide backend gave no tiles for BIF slides whose bounds
   FastSlide does not report.
-- Added: `estimate_stains` also finds `.vmic`, `.mds` and `.mdsx` slides in
+- Fixed: `estimate_stains` skipped `.vmic`, `.mds` and `.mdsx` slides in
   directories. OpenSlide needs the patched build for these formats.
 
 ## 0.2.0

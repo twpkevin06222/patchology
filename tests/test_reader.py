@@ -189,3 +189,22 @@ def test_fastslide_without_quickhash_still_opens():
     props = reader._build_properties()
     assert "openslide.quickhash-1" not in props
     assert props["openslide.vendor"] == "isyntax" and props["openslide.mpp-x"] == "0.25"
+
+
+def test_fastslide_empty_bounds_mean_full_slide():
+    # FastSlide reports (0, 0, 0, 0) for some BIF slides, which gave zero tiles.
+    from patchology.reader.fastslide_backend import FastSlideReader
+
+    class EmptyBounds:
+        properties = ()
+        format = "BIF"
+        mpp = (0.25, 0.25)
+        quickhash = ""
+        bounds = ((0, 0), (0, 0))
+
+    reader = object.__new__(FastSlideReader)
+    reader._slide = EmptyBounds()
+    reader._level_dimensions = ((100, 50),)
+    reader._level_downsamples = (1.0,)
+    reader._properties = reader._build_properties()
+    assert reader.bounds == (0, 0, 100, 50)

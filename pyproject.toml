@@ -1,6 +1,6 @@
 [project]
 name = "patchology"
-version = "0.2.0"
+version = "0.2.1"
 description = "Whole slide image tissue detection, artifact removal and tiling."
 readme = "README.md"
 license = "Apache-2.0"
@@ -60,9 +60,9 @@ exclude = ["src/patchology/references/", "docs/"]  # README figures are served f
 dev = ["pytest", "ruff"]
 
 [tool.uv.sources]
-# Patched OpenSlide (VMIC support, BIF fixes), for uv in this repo only: pip
+# Patched OpenSlide (VMIC, MDS and MDSX support, BIF fixes), for uv in this repo only: pip
 # users get openslide-bin from PyPI. Needs Linux x86_64 with glibc >= 2.38.
-openslide-bin = { url = "https://github.com/twpkevin06222/openslide/releases/download/v4.0.1-vmic.2/openslide_bin-4.0.1+vmic.2-py3-none-manylinux_2_38_x86_64.whl" }
+openslide-bin = { url = "https://github.com/twpkevin06222/openslide/releases/download/v4.0.1-vmic-mds-mdsx/openslide_bin-4.0.1+vmic.mds.mdsx-py3-none-manylinux_2_38_x86_64.whl" }
 
 [tool.ruff]
 line-length = 100

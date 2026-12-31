@@ -188,7 +188,8 @@ class FastSlideReader(SlideReader):
             props[PROPERTY_NAME_QUICKHASH1] = quickhash
 
         (bx, by), (bw, bh) = slide.bounds
-        if (bx, by, bw, bh) != (0, 0, *self._level_dimensions[0]):
+        # Empty when FastSlide does not know them, e.g. for some BIF slides.
+        if bw > 0 and bh > 0 and (bx, by, bw, bh) != (0, 0, *self._level_dimensions[0]):
             props[PROPERTY_NAME_BOUNDS_X] = str(bx)
             props[PROPERTY_NAME_BOUNDS_Y] = str(by)
             props[PROPERTY_NAME_BOUNDS_WIDTH] = str(bw)
